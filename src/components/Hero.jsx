@@ -6,23 +6,23 @@ function Hero() {
     <div className="bg-gray-300 text-black text-lg py-4 overflow-hidden text-center">
       {/* 🔔 Scrolling Offer Text */}
       <marquee
-        behavior="scroll"
-        direction="left"
-        scrollamount="10"
-        className="py-2 text-base md:text-lg"
-      >
-        🎉 Welcome to Balaji Crackers! Best quality crackers at unbeatable prices.
-        🚀 Festive offers are live now — Hurry up and grab your favorite items!
-        📢 In Tamil Nadu: Minimum order ₹1000 | Other States: Minimum order ₹5000
-      </marquee>
+  behavior="scroll"
+  direction="left"
+  scrollamount="10"
+  className="my-0.5 py-0.5 text-base md:text-lg"
+>
+  🎉 Welcome to Balaji Crackers! Best quality crackers at unbeatable prices.
+  🚀 Festive offers are live now — Hurry up and grab your favorite items!
+  📢 In Tamil Nadu: Minimum order ₹1000 | Other States: Minimum order ₹5000
+</marquee>
 
       {/* 🖼 Hero Image */}
       <img
         src={Img3}
         alt="Balaji Crackers"
         className="
-          mx-auto my-6 rounded-lg shadow-lg
-          w-full h-[250px] sm:h-[320px] md:h-[420px]
+          mx-auto my-1 rounded-lg shadow-lg
+          w-full h-[300px] sm:h-[320px] md:h-[420px]
           object-cover
         "
       />
@@ -48,7 +48,7 @@ function Hero() {
 
         {/* ✅ Download Price Button */}
         <a
-          href="/price-list.pdf" // ✅ PDF should be inside public folder
+          href="https://drive.google.com/file/d/1XhwGn1c0f3OIIs8vHXv915i8GxdiGzvd/view?usp=drivesdk s" // ✅ PDF should be inside public folder
           download
           className="group relative px-6 py-3 rounded-full font-semibold text-white 
                      bg-gradient-to-r from-blue-500 to-blue-700 

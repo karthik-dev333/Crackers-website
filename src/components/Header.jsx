@@ -1,41 +1,50 @@
 import React, { useState } from "react";
 import { ShoppingCart, Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useCart } from "../context/CardContext";
-import CartPopup from "../components/CartPopup/CartPopup";
+import { NavLink, Link } from "react-router-dom";
+import { useCart } from "../context/CardContext"; // 👈 import context
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [showCart, setShowCart] = useState(false);
-  const { cartItems } = useCart();
+  const { cartItems } = useCart(); // 👈 get cart items from context
+
+  // 🟡 Common NavLink style function
+  const navLinkClass = ({ isActive }) =>
+    isActive
+      ? "text-yellow-300 font-bold"
+      : "hover:text-yellow-300 transition-colors";
 
   return (
     <header className="bg-red-600 shadow-md p-4 flex items-center justify-between relative">
-      {/* Left: Shop Name */}
+      {/* Left: Logo / Shop Name */}
       <div className="text-white font-bold text-2xl">Balaji Crackers</div>
 
       {/* Desktop Menu */}
       <nav className="hidden md:flex space-x-6 text-white font-medium">
-        <Link to="/" className="hover:text-yellow-300">Home</Link>
-        <Link to="/products" className="hover:text-yellow-300">Products</Link>
-        <Link to="/about" className="hover:text-yellow-300">About</Link>
-        <Link to="/contact" className="hover:text-yellow-300">Contact</Link>
+        <NavLink to="/" className={navLinkClass}>
+          Home
+        </NavLink>
+        <NavLink to="/products" className={navLinkClass}>
+          Products
+        </NavLink>
+        <NavLink to="/about" className={navLinkClass}>
+          About
+        </NavLink>
+        <NavLink to="/contact" className={navLinkClass}>
+          Contact
+        </NavLink>
       </nav>
 
-      {/* Right side buttons */}
+      {/* Right Side: Cart + Mobile Toggle */}
       <div className="flex items-center space-x-6">
-        {/* Cart Button */}
-        <div
-          className="relative cursor-pointer"
-          onClick={() => setShowCart(!showCart)}
-        >
-          <ShoppingCart className="w-6 h-6 text-white hover:text-yellow-300" />
+        {/* Cart Icon with Badge */}
+        <Link to="/cart" className="relative">
+          <ShoppingCart className="w-6 h-6 text-white hover:text-yellow-300 cursor-pointer" />
           {cartItems.length > 0 && (
-            <span className="absolute -top-2 -right-2 bg-yellow-400 text-black text-xs font-bold rounded-full px-1">
+            <span className="absolute -top-2 -right-2 bg-yellow-400 text-red-700 text-xs font-bold px-2 py-0.5 rounded-full">
               {cartItems.length}
             </span>
           )}
-        </div>
+        </Link>
 
         {/* Mobile Menu Toggle */}
         <div className="md:hidden">
@@ -53,45 +62,41 @@ function Header() {
         </div>
       </div>
 
-      {/* Mobile Menu Links */}
+      {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="absolute top-full left-0 w-full bg-red-700 text-white flex flex-col md:hidden">
-          <Link
+        <div className="absolute top-full left-0 w-full bg-red-700 text-white flex flex-col md:hidden shadow-lg z-50">
+          <NavLink
             to="/"
             className="p-4 border-b border-red-500 hover:bg-red-500"
             onClick={() => setIsMenuOpen(false)}
           >
             Home
-          </Link>
-          <Link
+          </NavLink>
+          <NavLink
             to="/products"
             className="p-4 border-b border-red-500 hover:bg-red-500"
             onClick={() => setIsMenuOpen(false)}
           >
             Products
-          </Link>
-          <Link
+          </NavLink>
+          <NavLink
             to="/about"
             className="p-4 border-b border-red-500 hover:bg-red-500"
             onClick={() => setIsMenuOpen(false)}
           >
             About
-          </Link>
-          <Link
+          </NavLink>
+          <NavLink
             to="/contact"
             className="p-4 border-b border-red-500 hover:bg-red-500"
             onClick={() => setIsMenuOpen(false)}
           >
             Contact
-          </Link>
+          </NavLink>
         </div>
       )}
-
-      {/* Cart Popup */}
-      {showCart && <CartPopup onClose={() => setShowCart(false)} />}
     </header>
   );
 }
 
 export default Header;
-      
